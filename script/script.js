@@ -46,4 +46,16 @@ document.addEventListener("DOMContentLoaded", function () {
             toTop.classList.toggle("visible", window.scrollY > 400);
         }, { passive: true });
     }
+
+    const progressBar = document.getElementById("scrollProgress");
+    if (progressBar) {
+        const updateProgress = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? window.scrollY / max : 0;
+            progressBar.style.transform = "scaleX(" + ratio + ")";
+        };
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
+        updateProgress();
+    }
 });
